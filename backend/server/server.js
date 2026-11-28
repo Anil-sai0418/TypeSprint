@@ -227,14 +227,34 @@ if (enableCluster && cluster.isMaster) {
       });
     });
   } else {
-    // Production mode: Lightweight connection check without firing heavy schema inspection queries
-    sequelize.authenticate().then(() => {
-      logger.db.connected({ mode: 'Production Auth' });
-      startServer();
-    }).catch(err => {
-      logger.db.queryFailed(err, { context: 'Production DB Connection Failed' });
-      process.exit(1);
-    });
+    // Production mode: Lightweight connection check with retry to survive rolling-deploy session overlap
+    const connectWithRetry = async (maxAttempts = 5) => {
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          await sequelize.authenticate();
+          logger.db.connected({ mode: 'Production Auth', attempt });
+          startServer();
+          return;
+        } catch (err) {
+          const msg = (err?.message || '').toLowerCase();
+          const isPoolExhausted = msg.includes('emaxconnsession') || msg.includes('max clients reached');
+          logger.db.queryFailed(err, { context: 'Production DB Connection Failed', attempt, maxAttempts });
+          if (attempt < maxAttempts && isPoolExhausted) {
+            const delayMs = attempt * 2000;
+            logger.warn(`Retrying DB auth in ${delayMs}ms due to PgBouncer session limit...`);
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            continue;
+          }
+          if (isPoolExhausted) {
+            logger.warn('Starting server despite initial PgBouncer session limit; Sequelize will connect lazily on demand.');
+            startServer();
+            return;
+          }
+          process.exit(1);
+        }
+      }
+    };
+    connectWithRetry();
   }
 }
 

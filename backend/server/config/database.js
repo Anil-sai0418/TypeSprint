@@ -28,7 +28,7 @@ const sequelize = new Sequelize(DB_URL, {
   logging: process.env.DB_LOGGING === 'true' ? (msg) => logger.debug(msg, { category: 'DATABASE_QUERY' }) : false,
   dialectOptions,
   pool: {
-    max: parseInt(process.env.DB_POOL_MAX) || 2, // Strict max of 2 connections for PgBouncer session mode (limit: 15)
+    max: parseInt(process.env.DB_POOL_MAX) || (process.env.NODE_ENV === 'production' ? 1 : 2), // Keep 1 connection per instance in production for PgBouncer session mode (limit: 15)
     min: parseInt(process.env.DB_POOL_MIN) || 0, // 0 min connections so idle connections are closed immediately
     acquire: 30000,
     idle: 2000, // Release idle connection quickly to free PgBouncer session
