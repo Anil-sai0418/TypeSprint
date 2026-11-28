@@ -44,6 +44,7 @@ router.get("/leaderboard/global/top", async (req, res) => {
     const cacheKey = `${page}:${limit}:${sortBy}:${order}:${search.toLowerCase()}`;
     const cached = leaderboardCache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) {
+      res.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=30');
       return res.send(cached.payload);
     }
 
@@ -154,6 +155,7 @@ router.get("/leaderboard/global/top", async (req, res) => {
       expiresAt: Date.now() + LEADERBOARD_CACHE_TTL_MS
     });
 
+    res.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=30');
     res.send(payload);
   } catch (err) {
     const status = isTransientPoolError(err) ? 503 : 500;

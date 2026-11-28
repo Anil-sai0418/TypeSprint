@@ -78,7 +78,7 @@ app.use((req, res, next) => {
 // Rate Limiter configuration to prevent DDoS and brute-force attacks
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: process.env.NODE_ENV === 'production' ? 100 : 1000, // Generous limit for development
+  max: process.env.NODE_ENV === 'production' ? 300 : 1000, // Balanced limit for active users in production
   handler: (req, res, next, options) => {
     logger.warn('Rate Limit Near / Exceeded', {
       requestId: req.id,
