@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
+Allow: /first
+Allow: /type
+Allow: /home
+Allow: /leaderboard
+Allow: /llms.txt
 
 # Block sensitive or private pages
 Disallow: /login
@@ -7,6 +12,30 @@ Disallow: /register
 Disallow: /profile
 Disallow: /result
 Disallow: /notifications
+
+# AI & GEO Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /result
+Disallow: /notifications
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 # Host-specific sitemap
 Sitemap: https://typevex.vercel.app/sitemap.xml

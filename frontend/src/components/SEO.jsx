@@ -8,59 +8,64 @@ const getSiteUrl = () => {
 };
 
 const DEFAULT_SEO = {
-  title: 'TypeSprint | Premium Typing Speed Test',
+  title: 'TypeVex | Modern Typing Speed Test & WPM Practice',
   description:
-    'TypeSprint is a premium typing speed test with real-time WPM tracking, analytics, and competitive leaderboards.',
+    'TypeVex is a fast, modern typing speed test with real-time WPM tracking, accuracy analytics, activity heatmaps, and global leaderboards.',
   image: '/Type-logo.png',
   keywords:
-    'typing test, WPM calculator, typing speed, TypeSprint, typing practice, typing leaderboard, accuracy test',
+    'TypeVex, TypeVex typing test, typing speed test, WPM calculator, typing practice, touch typing, TypeSprint, typing leaderboard, accuracy test',
   noIndex: false,
 };
 
 const ROUTE_SEO = {
   '/': {
-    title: 'TypeSprint | Premium Typing Speed Test',
-    description: 'Start your typing test instantly with real-time WPM tracking and analytics.',
+    title: 'TypeVex | Modern Typing Speed Test & WPM Practice',
+    description:
+      'Start your TypeVex typing speed test instantly with real-time WPM tracking, accuracy analytics, and global leaderboards.',
   },
   '/first': {
-    title: 'TypeSprint | Premium Typing Speed Test',
-    description: 'Start your typing test instantly with real-time WPM tracking and analytics.',
+    title: 'TypeVex | Modern Typing Speed Test & WPM Practice',
+    description:
+      'Start your TypeVex typing speed test instantly with real-time WPM tracking, accuracy analytics, and global leaderboards.',
   },
   '/home': {
-    title: 'Typing Test | TypeSprint',
-    description: 'Jump into the typing test with live accuracy and speed feedback.',
+    title: 'Typing Test | TypeVex',
+    description:
+      'Take the TypeVex typing speed test with live WPM, accuracy feedback, and customizable time or word modes.',
   },
   '/type': {
-    title: 'Typing Test | TypeSprint',
-    description: 'Jump into the typing test with live accuracy and speed feedback.',
+    title: 'Typing Test | TypeVex',
+    description:
+      'Take the TypeVex typing speed test with live WPM, accuracy feedback, and customizable time or word modes.',
   },
   '/leaderboard': {
-    title: 'Leaderboard | TypeSprint',
-    description: 'Compare your typing speed with the fastest typists worldwide.',
+    title: 'Global Leaderboard | TypeVex',
+    description:
+      'Compare your typing speed, accuracy, and streaks against the fastest typists worldwide on TypeVex.',
   },
   '/login': {
-    title: 'Login | TypeSprint',
-    description: 'Sign in to track your typing progress and stats.',
+    title: 'Login | TypeVex',
+    description: 'Sign in to TypeVex to track your typing progress, streaks, and stats.',
     noIndex: true,
   },
   '/register': {
-    title: 'Register | TypeSprint',
-    description: 'Create a TypeSprint account to save your typing history.',
+    title: 'Register | TypeVex',
+    description: 'Create a TypeVex account to save your typing history and compete on the leaderboard.',
     noIndex: true,
   },
   '/profile': {
-    title: 'Profile | TypeSprint',
-    description: 'Manage your TypeSprint profile and typing stats.',
+    title: 'Profile | TypeVex',
+    description: 'Manage your TypeVex profile, activity heatmap, and typing stats.',
     noIndex: true,
   },
   '/result': {
-    title: 'Results | TypeSprint',
-    description: 'Review your recent typing test results and performance trends.',
+    title: 'Test Results | TypeVex',
+    description: 'Review your recent TypeVex typing test results and performance trends.',
     noIndex: true,
   },
   '/notifications': {
-    title: 'Notifications | TypeSprint',
-    description: 'View your latest typing achievements and updates.',
+    title: 'Notifications | TypeVex',
+    description: 'View your latest TypeVex typing achievements and rank updates.',
     noIndex: true,
   },
 };
@@ -73,7 +78,9 @@ const SEO = () => {
     const routeMeta = ROUTE_SEO[location.pathname] || {};
     const meta = { ...DEFAULT_SEO, ...routeMeta };
     const canonical = `${siteUrl}${location.pathname === '/' ? '' : location.pathname}`;
-    const robotsContent = meta.noIndex ? 'noindex,nofollow' : 'index,follow';
+    const robotsContent = meta.noIndex
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     const imageUrl = meta.image?.startsWith('http') ? meta.image : `${siteUrl}${meta.image}`;
 
     const setMeta = (name, content) => {
@@ -115,16 +122,59 @@ const SEO = () => {
     setLink('canonical', canonical);
 
     setProperty('og:type', 'website');
-    setProperty('og:site_name', 'TypeSprint');
+    setProperty('og:locale', 'en_US');
+    setProperty('og:site_name', 'TypeVex');
     setProperty('og:title', meta.title);
     setProperty('og:description', meta.description);
     setProperty('og:url', canonical);
-  setProperty('og:image', imageUrl);
+    setProperty('og:image', imageUrl);
 
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:title', meta.title);
     setMeta('twitter:description', meta.description);
     setMeta('twitter:image', imageUrl);
+
+    // Route-level JSON-LD for WebPage & BreadcrumbList (SEO + GEO)
+    const jsonLdId = 'typevex-route-jsonld';
+    let scriptEl = document.getElementById(jsonLdId);
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = jsonLdId;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+
+    const breadcrumbItems = [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'TypeVex Home',
+        item: `${siteUrl}/`,
+      },
+    ];
+    if (location.pathname !== '/' && location.pathname !== '/first') {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: meta.title.split('|')[0].trim(),
+        item: canonical,
+      });
+    }
+
+    scriptEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: meta.title,
+      description: meta.description,
+      url: canonical,
+      isPartOf: {
+        '@id': `${siteUrl}/#website`,
+      },
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      },
+    });
   }, [location.pathname]);
 
   return null;

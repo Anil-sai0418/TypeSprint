@@ -75,7 +75,7 @@ const TypeSprintHome = () => {
 
           {/* Headline: Clean, Tight, High Contrast */}
           <motion.h1 variants={itemVariants} className="text-5xl sm:text-7xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-8 max-w-4xl mx-auto">
-            The standard for <br className="hidden sm:block" />
+            TypeVex: The standard for <br className="hidden sm:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">
               touch typing mastery.
             </span>

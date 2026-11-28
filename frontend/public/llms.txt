@@ -1,0 +1,21 @@
+# TypeVex
+
+> TypeVex (also known as TypeSprint) is a fast, modern, zero-latency online typing speed test and touch-typing practice platform with real-time WPM tracking, accuracy analytics, activity heatmaps, and global leaderboards.
+
+## Official Links
+- Website: https://typevex.vercel.app/
+- Typing Test: https://typevex.vercel.app/type
+- Global Leaderboard: https://typevex.vercel.app/leaderboard
+- Source Repository: https://github.com/Anil-sai0418/TypeSprint
+
+## Core Features
+- **Time & Words Modes**: Practice in timed sessions (15s, 30s, 60s, 120s) or word-count challenges (10, 25, 50, 100 words).
+- **Custom Text Options**: Toggle punctuation and numbers to practice real-world coding and prose typing.
+- **Real-Time Analytics**: Live WPM, raw WPM, accuracy percentage, character error tracking, and post-test WPM timeline charts.
+- **Activity Heatmap & Streaks**: GitHub-style yearly activity heatmap and daily streak tracking for logged-in users.
+- **Global Leaderboard**: Compete globally ranked by Peak WPM, Average WPM, Accuracy, Streak, and Total Tests.
+
+## Frequently Asked Questions
+- **What is TypeVex?** TypeVex is a free web-based typing speed test designed for speed, minimalism, and deep performance analytics.
+- **How is WPM calculated on TypeVex?** Raw WPM is calculated as `(total characters typed / 5) / minutes`, and Net WPM scales Raw WPM by character accuracy.
+- **Do I need an account to take a typing test?** No, anyone can start typing immediately at https://typevex.vercel.app/type. Creating an account unlocks saved test history, streaks, activity heatmaps, and leaderboard ranking.

@@ -559,6 +559,7 @@ export default function TypingTest() {
 
       {/* --- Main Area --- */}
       <main className="flex-1 flex flex-col font-mono items-center justify-center relative px-4 sm:px-8">
+        <h1 className="sr-only">TypeVex Typing Speed Test — Practice WPM and Accuracy</h1>
         
         {/* Live Timer / WPM Indicator */}
         <div className="h-12 mb-8 text-primary font-bold text-2xl tracking-widest tabular-nums">
