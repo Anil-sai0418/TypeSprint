@@ -74,6 +74,14 @@ const UserProfile = sequelize.define('UserProfile', {
 }, {
   timestamps: true,
   tableName: 'userProfiles',
+  indexes: [
+    { fields: ['totalTests'] },
+    { fields: ['highestSpeed'] },
+    { fields: ['averageSpeed'] },
+    { fields: ['highestAccuracy'] },
+    { fields: ['dailyStreak'] },
+    { fields: ['totalTests', 'highestSpeed'] },
+  ],
 });
 
 // Associations

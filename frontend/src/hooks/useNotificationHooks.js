@@ -65,16 +65,17 @@ export const useLeaderboardTracking = ({ enabled = true, userEmail } = {}) => {
 
     const checkRank = async () => {
       try {
-        // Lazy loading: check existing query cache first before issuing network requests on boot
-        let response = queryClient.getQueryData(queryKeys.leaderboard(200)) ||
-                       queryClient.getQueryData(queryKeys.leaderboard(100));
+        // Lazy loading: reuse any already-cached leaderboard query before issuing network requests
+        const cachedQueries = queryClient.getQueriesData({ queryKey: ['leaderboard'] });
+        let response = cachedQueries.find(([, data]) => data?.success && Array.isArray(data?.leaderboard))?.[1];
 
         if (!response) {
-          // Only fetch from network if explicitly enabled and user is actively on leaderboard
+          // Only fetch from network if explicitly enabled and no cached leaderboard data exists
           response = await queryClient.fetchQuery({
-            queryKey: queryKeys.leaderboard(200),
-            queryFn: () => getLeaderboard(200),
-            staleTime: 55 * 1000
+            queryKey: queryKeys.leaderboard(100),
+            queryFn: () => getLeaderboard(100),
+            staleTime: 2 * 60 * 1000,
+            retry: false
           });
         }
         

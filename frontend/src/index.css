@@ -146,3 +146,31 @@ html.dark {
     @apply bg-background text-foreground;
   }
 }
+
+/* TypeVex integration variables for react-activity-grid (gray to blue) */
+.typevex-activity-grid {
+  --activity-level-0: #e5e7eb;
+  --activity-level-1: #bfdbfe;
+  --activity-level-2: #60a5fa;
+  --activity-level-3: #2563eb;
+  --activity-level-4: #1d4ed8;
+  --activity-text-color: #4b5563;
+  --activity-border-color: rgba(0, 0, 0, 0.06);
+  --activity-tooltip-bg: #111827;
+  --activity-tooltip-color: #ffffff;
+  --activity-tooltip-border: rgba(255, 255, 255, 0.12);
+}
+
+.dark .typevex-activity-grid,
+.typevex-activity-grid--dark {
+  --activity-level-0: #374151;
+  --activity-level-1: #1e3a8a;
+  --activity-level-2: #1d4ed8;
+  --activity-level-3: #3b82f6;
+  --activity-level-4: #60a5fa;
+  --activity-text-color: #9ca3af;
+  --activity-border-color: rgba(255, 255, 255, 0.08);
+  --activity-tooltip-bg: #111827;
+  --activity-tooltip-color: #f3f4f6;
+  --activity-tooltip-border: rgba(255, 255, 255, 0.12);
+}
