@@ -47,7 +47,9 @@ const pinoConfig = {
       '*.creditCard',
       '*.cvv',
       '*.authorization',
-      '*.cookie'
+      '*.cookie',
+      '*.metricsToken',
+      'req.headers["x-metrics-token"]'
     ],
     censor: '[REDACTED]'
   }

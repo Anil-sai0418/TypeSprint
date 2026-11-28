@@ -1,6 +1,7 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 const logger = require('../utils/logger');
+const { instrumentSequelize } = require('./metrics');
 
 // Determine connection URL (either from config or default local postgres DB)
 // User must ensure the DB 'bro' exists if using default local URL
@@ -35,6 +36,8 @@ const sequelize = new Sequelize(DB_URL, {
     evict: 1000
   }
 });
+
+instrumentSequelize(sequelize);
 
 module.exports = sequelize;
 
