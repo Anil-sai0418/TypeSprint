@@ -57,6 +57,7 @@ export const useLeaderboardQuery = (params = 10, options = {}) => {
     queryKey: queryKeys.leaderboard(params),
     queryFn: () => getLeaderboard(params),
     staleTime: 2 * 60 * 1000, // 2 minutes
+    retry: 1,
     ...options
   });
 };

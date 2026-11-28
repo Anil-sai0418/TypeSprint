@@ -31,7 +31,7 @@ const sequelize = new Sequelize(DB_URL, {
     max: parseInt(process.env.DB_POOL_MAX) || 2, // Strict max of 2 connections for PgBouncer session mode (limit: 15)
     min: parseInt(process.env.DB_POOL_MIN) || 0, // 0 min connections so idle connections are closed immediately
     acquire: 30000,
-    idle: 5000, // Release idle connection after 5 seconds to free PgBouncer session
+    idle: 2000, // Release idle connection quickly to free PgBouncer session
     evict: 1000
   }
 });

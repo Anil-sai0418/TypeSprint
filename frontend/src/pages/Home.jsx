@@ -22,6 +22,7 @@ const useTypingEngine = (settings) => {
   const [input, setInput] = useState("");
   const [startTime, setStartTime] = useState(null);
   const [endTime, setEndTime] = useState(null);
+  const [now, setNow] = useState(null);
   const [wpmHistory, setWpmHistory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   
@@ -79,22 +80,27 @@ const useTypingEngine = (settings) => {
     setInput("");
     setStartTime(null);
     setEndTime(null);
+    setNow(null);
     keystrokesRef.current = [];
     statsRef.current = { totalCorrect: 0, totalError: 0 };
   }, []);
 
   // Timer for Time Mode
   useEffect(() => {
-    if (status !== "running" || !settings.timeLimit) return;
+    if (status !== "running" || !settings.timeLimit || !startTime) return;
 
     const checkTimeLimit = () => {
-      const elapsed = (Date.now() - startTime) / 1000;
+      const current = Date.now();
+      const elapsed = (current - startTime) / 1000;
       if (elapsed >= settings.timeLimit) {
         if (timerRef.current) clearInterval(timerRef.current);
         const graphData = generateWPMGraphData(keystrokesRef.current, startTime);
         setWpmHistory(graphData);
         setStatus("completed");
-        setEndTime(Date.now());
+        setEndTime(current);
+        setNow(current);
+      } else {
+        setNow(current);
       }
     };
 
@@ -106,8 +112,10 @@ const useTypingEngine = (settings) => {
 
   const startTest = useCallback(() => {
     if (status === "idle") {
+      const t = Date.now();
       setStatus("running");
-      setStartTime(Date.now());
+      setStartTime(t);
+      setNow(t);
       keystrokesRef.current = [];
       statsRef.current = { totalCorrect: 0, totalError: 0 };
     }
@@ -154,13 +162,12 @@ const useTypingEngine = (settings) => {
         const lastTypedWord = typedWordsList[lastTypedWordIndex] || "";
         const lastTargetWord = targetWordsList[totalTargetWords - 1] || "";
 
-        const isFinished = 
-          val.length >= fullText.length ||
+        const isFinished =
           typedWordsList.length > totalTargetWords ||
           (
             typedWordsList.length === totalTargetWords &&
             lastTypedWord.length > 0 &&
-            (lastTypedWord.length >= lastTargetWord.length || val.endsWith(" "))
+            lastTypedWord === lastTargetWord
           );
 
         if (isFinished) {
@@ -191,7 +198,7 @@ const useTypingEngine = (settings) => {
       };
     }
 
-    const currentTime = status === "completed" ? endTime : Date.now();
+    const currentTime = status === "completed" ? endTime : (now || Date.now());
     const timeElapsed = Math.max(1, (currentTime - startTime) / 1000); 
 
     // Character stats
@@ -238,7 +245,7 @@ const useTypingEngine = (settings) => {
       totalTimeTaken: Math.round(timeElapsed),
       timeLeft: settings.timeLimit ? Math.max(0, Math.round(settings.timeLimit - timeElapsed)) : null
     };
-  }, [startTime, endTime, status, settings.timeLimit, words, input]); 
+  }, [startTime, endTime, now, status, settings.timeLimit, words, input]); 
 
   return {
     status,
